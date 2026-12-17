@@ -51,8 +51,8 @@ including AI-integrated systems — evidence of shipping, not just learning.
 - Home, Work, Notes, About, Partner and Contact. About includes experience and toolkit.
 - Contact is a `mailto:`-based form (no backend); channels are GitHub, LinkedIn, Instagram,
   email.
-- Content includes 9 projects and 5 work experiences in `data/index.ts`, with case notes
-  and project ordering in `data/work.ts`.
+- The site lists nine completed projects and one in development in `data/work.ts`.
+  Articles live in `data/notes.ts` and five experience entries in `data/experience.ts`.
 - **Person facts:** based in Jakarta, Indonesia; student of Informatics Engineering at
   Brawijaya University; open to remote / international roles.
 - **Honesty constraint:** do not inflate backend or system-analyst experience beyond
@@ -77,16 +77,16 @@ including AI-integrated systems — evidence of shipping, not just learning.
 
 ## Evidence on Hand
 
-- **Projects** (in `data/index.ts`, several with live URLs and public repos): MAXY Performance
+- **Projects** in `data/work.ts` include MAXY Performance
   Management (Laravel), AI CEO Circle (Next.js), Tripaw (Laravel
   + AI cascade), TDR Seamless Transaction (Laravel e-commerce), PT. Saritama Dharma Buana
   company profile (Next.js), Klinik Sehat Selalu (Next.js + Supabase), RumahAman (Kotlin),
   Trajectoria (Flutter), SolarQuiz (Three.js).
-- **Work experience** (in `data/index.ts`): Maxy Academy (Back-End Engineering Trainee), UKM
+- **Work experience** in `data/experience.ts` includes Maxy Academy (Back-End Engineering Trainee), UKM
   Seni Religi Brawijaya (Head of Website Dev), PT. Saritama (freelance full-stack), SEVENT
   9.0 (System Analyst), GDG on Campus Brawijaya (Product Management member).
-- **Assets:** CV at `/Kaesar Adam Rafano-resume.pdf` and About portrait at
-  `/Foto_Background3.jpeg`; tech/logo SVGs in `/public`.
+- **Assets** include the CV at `/Kaesar Adam Rafano-resume.pdf` and About portrait at
+  `/Foto_Background3.jpeg`. Gallery images live in `public/screens/`.
 - **Absences future work must NOT fabricate:** there are no client testimonials, no
   third-party endorsements, no traffic/revenue/user metrics, and no employment at a named
   company. Do not invent quotes, logos, or numbers to fill space.

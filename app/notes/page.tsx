@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { articles } from "./articles";
+import { articles } from "@/data/notes";
 import NoteList from "./NoteList";
 import styles from "./notes.module.css";
 

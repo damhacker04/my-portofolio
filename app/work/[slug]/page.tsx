@@ -6,7 +6,8 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { inProgress, work } from "@/data/work";
 import { cases } from "@/data/cases";
 import { galleries } from "@/data/galleries";
-import { articles } from "@/app/notes/articles";
+import { notes } from "@/data/notes";
+import { findWithNext } from "@/lib/collection";
 import Preview from "./Preview";
 import styles from "./case.module.css";
 
@@ -17,14 +18,12 @@ export function generateStaticParams() {
 }
 
 function getProject(slug: string) {
-  const index = work.findIndex(item => item.slug === slug);
-  if (index < 0) notFound();
-  return { project: work[index], next: work[(index + 1) % work.length] };
+  return findWithNext(work, slug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = slug === inProgress.slug ? inProgress : getProject(slug).project;
+  const project = slug === inProgress.slug ? inProgress : getProject(slug).current;
   return { title: project.name, description: project.summary };
 }
 
@@ -57,19 +56,19 @@ function InDevelopment() {
 export default async function CasePage({ params }: Props) {
   const { slug } = await params;
   if (slug === inProgress.slug) return <InDevelopment />;
-  const { project, next } = getProject(slug);
-  const note = articles.find(item => item.slug === project.slug);
+  const { current: project, next } = getProject(slug);
+  const note = notes[project.slug];
   const story = cases[project.slug];
   const gallery = galleries[project.slug];
   const desktop = [
     { src: project.img, caption: story.cover },
-    ...(gallery?.desktop ?? []),
+    ...gallery.desktop,
   ];
 
   return (
     <main className={styles.page}>
       <article>
-        <Preview key={project.slug} name={project.name} desktop={desktop} mobile={gallery?.mobile ?? []}>
+        <Preview key={project.slug} name={project.name} desktop={desktop} mobile={gallery.mobile}>
           <header className={styles.intro} data-case-copy>
             <h1>{project.name}</h1>
             <p className={styles.summary}>{project.summary}</p>
@@ -101,7 +100,7 @@ export default async function CasePage({ params }: Props) {
             <section><h2>The result</h2><p>{story.result}</p></section>
           </div>
           {note && (
-            <Link className={styles.note} href={`/notes/${note.slug}`} data-title={note.title}>
+            <Link className={styles.note} href={`/notes/${project.slug}`} data-title={note.title}>
               <span>Read project notes <FiArrowUpRight aria-hidden /></span>
               <h2>{note.title}</h2>
             </Link>

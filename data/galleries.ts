@@ -1,3 +1,5 @@
+import type { ProjectSlug } from "./work";
+
 export type Screen = { src: string; caption: string };
 type Gallery = { desktop: Screen[]; mobile: Screen[] };
 
@@ -7,7 +9,7 @@ function screen(name: string, caption: string): Screen {
 
 // These are separate captures of actual pages at desktop and phone sizes.
 // The lead screenshot is shared with the project index.
-export const galleries: Record<string, Gallery> = {
+export const galleries: Record<ProjectSlug, Gallery> = {
   "ai-ceo-circle": {
     desktop: [
       screen("ceo-program", "The program overview pairs each outcome with a short description."),

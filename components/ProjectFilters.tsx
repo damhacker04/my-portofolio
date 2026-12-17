@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { WorkItem } from "@/data/work";
+import { projectCategories, type ProjectCategory } from "@/data/categories";
 import styles from "./ProjectFilters.module.css";
 
-const categories = ["All", "Websites", "Stores", "Platforms", "Apps", "Experiments"] as const;
+const categories = ["All", ...projectCategories] as const;
 type Category = (typeof categories)[number];
 
-export function useProjectFilter<T extends Pick<WorkItem, "category">>(items: T[], label: string) {
+export function useProjectFilter<T extends { category: ProjectCategory }>(items: T[], label: string) {
   const [active, setActive] = useState<Category>("All");
   const filter = (value: Category) =>
     value === "All" ? items : items.filter(item => item.category === value);

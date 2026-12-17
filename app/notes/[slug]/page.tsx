@@ -4,8 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { galleries } from "@/data/galleries";
-import { work } from "@/data/work";
-import { articles, notes, type Article } from "../articles";
+import { findWithNext } from "@/lib/collection";
+import { articles, notes, type Article } from "@/data/notes";
 import styles from "../notes.module.css";
 import layout from "./article.module.css";
 
@@ -16,17 +16,11 @@ export function generateStaticParams() {
 }
 
 function getArticle(slug: string) {
-  const index = articles.findIndex((article) => article.slug === slug);
-  if (index < 0) notFound();
-  return {
-    article: articles[index],
-    project: work[index],
-    next: articles[(index + 1) % articles.length],
-  };
+  return findWithNext(articles, slug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { article } = getArticle((await params).slug);
+  const { current: article } = getArticle((await params).slug);
   return {
     title: article.title,
     description: article.excerpt,
@@ -37,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function Illustration({ slug }: { slug: string }) {
+function Illustration({ slug }: { slug: Article["slug"] }) {
   const { desktop, mobile } = galleries[slug];
   const { steps, caption } = notes[slug];
   const screen = desktop[0] ?? (mobile.length < 3 ? mobile[0] : undefined);
@@ -84,8 +78,8 @@ function MobileScreens({ article: { slug, name } }: { article: Article }) {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { article, project, next } = getArticle((await params).slug);
-  const { opening, quote } = notes[article.slug];
+  const { current: article, next } = getArticle((await params).slug);
+  const { opening, quote, sections } = notes[article.slug];
   return (
     <main className={`wrap ${styles.page}`}>
       <article>
@@ -98,11 +92,11 @@ export default async function ArticlePage({ params }: Props) {
           <h1>{article.title}</h1>
           <p className={styles.lede}>{article.excerpt}</p>
         </header>
-        <Image className={layout.cover} src={article.img} alt={`${project.name}, ${project.kind}`}
+        <Image className={layout.cover} src={article.img} alt={`${article.name}, ${article.kind}`}
           width={1600} height={900} sizes="(max-width: 1500px) 92vw, 1380px" priority />
         <div className={layout.text}>
           <p className={layout.opening}>{opening}</p>
-          {project.notes.map(({ title, body }, i) => (
+          {sections.map(({ title, body }, i) => (
             <section key={title}>
               <h2><span className={styles.meta} aria-hidden>{String(i + 1).padStart(2, "0")}</span>{title}</h2>
               <p>{body}</p>

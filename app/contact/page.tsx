@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
-import { ThemeSwitch } from "@/components/Frame";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { email, github, instagram, linkedin, resume } from "@/data/profile";
 import { ContactForm } from "./ContactForm";
-import { CopyEmail } from "./EmailDraft";
+import { CopyEmail } from "@/components/email/EmailDraft";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {

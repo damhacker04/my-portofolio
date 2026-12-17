@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { Header, Footer } from "@/components/Frame";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import Motion from "@/components/Motion";
-import { ThemeProvider } from "./provider";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import "./motion.css";
 

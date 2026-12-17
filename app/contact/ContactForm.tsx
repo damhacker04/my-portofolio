@@ -1,23 +1,16 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, type FormEvent } from "react";
+import { Suspense } from "react";
 import { FiChevronDown } from "react-icons/fi";
-import { email } from "@/data/profile";
-import { DraftFallback, useEmailDraft } from "./EmailDraft";
+import { EmailForm, MessageField } from "@/components/email/EmailForm";
+import { contactTopics, formatContactDraft } from "@/lib/email";
 import styles from "./contact.module.css";
-
-const topics = {
-  role: "Job opportunity",
-  freelance: "Freelance project",
-  collaboration: "Collaboration",
-  other: "Other",
-};
 
 function TopicField({ value }: { value: string }) {
   return (
     <select name="topic" defaultValue={value} required>
-      {Object.entries(topics).map(([key, label]) => (
+      {Object.entries(contactTopics).map(([key, label]) => (
         <option key={key} value={key}>{label}</option>
       ))}
     </select>
@@ -26,39 +19,13 @@ function TopicField({ value }: { value: string }) {
 
 function TopicFromLink() {
   const topic = useSearchParams().get("topic") ?? "";
-  const value = Object.hasOwn(topics, topic) ? topic : "role";
+  const value = Object.hasOwn(contactTopics, topic) ? topic : "role";
   return <TopicField key={value} value={value} />;
 }
 
 export function ContactForm() {
-  const { draft, compose, clear } = useEmailDraft();
-
-  function openDraft(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const read = (field: string) => String(form.get(field) ?? "").trim();
-    const topic = topics[read("topic") as keyof typeof topics];
-    const subject = `${topic} from ${read("name")}`;
-    const signature = [
-      read("name"),
-      read("email"),
-      read("company"),
-      read("timeline") && `Timing: ${read("timeline")}`,
-      read("link"),
-    ].filter(Boolean);
-    const body = [read("message"), "", ...signature].join("\r\n");
-    compose(subject, body);
-  }
-
   return (
-    <form
-      className={styles.form}
-      onSubmit={openDraft}
-      onChange={clear}
-      action={`mailto:${email}`}
-      method="post"
-      encType="text/plain"
-    >
+    <EmailForm className={styles.form} format={formatContactDraft}>
       <label>
         Name*
         <input name="name" autoComplete="name" maxLength={90} pattern=".*\S.*" required />
@@ -88,21 +55,12 @@ export function ContactForm() {
       </label>
       <label className={styles.message}>
         Message*
-        <textarea
-          name="message"
-          rows={6}
-          maxLength={1600}
-          required
-          onChange={({ currentTarget }) => {
-            currentTarget.setCustomValidity(currentTarget.value.trim() ? "" : "Please write a message.");
-          }}
-        />
+        <MessageField rows={6} />
       </label>
       <div className={styles.submit}>
         <button type="submit" aria-describedby="send-note">Open email</button>
         <span id="send-note">Review and send in your email app.</span>
       </div>
-      <DraftFallback draft={draft} />
-    </form>
+    </EmailForm>
   );
 }

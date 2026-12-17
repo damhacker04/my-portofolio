@@ -56,6 +56,6 @@ The opening expands KAR into Kaesar Adam Rafano and parts two black panels once 
 
 ## Implementation
 
-Global styles live in `app/globals.css`. Page-specific rules live alongside their routes or components. `data/work.ts` orders projects and adds summaries and notes to the images and URLs in `data/index.ts`. The home page uses the first four entries. Review the headline and excerpt for each note in `app/notes/articles.ts` when changing the list.
+Global styles live in `app/globals.css`. Page-specific rules live alongside their routes or components. `data/work.ts` defines the project order, summaries, images and links. The home page uses the first four entries. Update articles in `data/notes.ts` using the corresponding project slug.
 
-Store additional captures in `public/screens` and update `data/galleries.ts` with captions. Keep desktop and phone captures separate. Use an empty array when the corresponding screens are unavailable. Project stories live in `data/cases.ts`. Navigation and intro behavior live in `components/Motion.tsx`, `components/navigationMotion.ts` and `app/motion.css`.
+Store additional captures in `public/screens` and update `data/galleries.ts` with captions. Keep desktop and phone captures separate. Use an empty array when the corresponding screens are unavailable. Project stories live in `data/cases.ts`. Navigation and intro behavior live in `components/Motion.tsx`, `components/usePageTransition.ts`, `components/navigationMotion.ts` and `app/motion.css`.

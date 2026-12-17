@@ -1,3 +1,5 @@
+import type { ProjectSlug } from "./work";
+
 type CaseStudy = {
   cover: string;
   challenge: string;
@@ -5,7 +7,7 @@ type CaseStudy = {
   result: string;
 };
 
-export const cases: Record<string, CaseStudy> = {
+export const cases: Record<ProjectSlug, CaseStudy> = {
   tripaw: {
     cover: "Trip planner landing page",
     challenge: "A traveler can usually describe the trip they want in a few words. Turning that into an itinerary gets tricky when the AI service takes too long to respond.",

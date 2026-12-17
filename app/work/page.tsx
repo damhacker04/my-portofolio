@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { work } from "@/data/work";
-import WorkIndex from "./WorkIndex";
+import { inProgress, work } from "@/data/work";
+import WorkIndex, { type WorkRow } from "./WorkIndex";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
   title: "Selected Work",
   description: "Websites, business tools and mobile apps by Kaesar Adam Rafano. Browse the projects, visit the live sites or read the source code.",
 };
+
+// Send only the fields needed by the interactive list to the browser.
+const items: WorkRow[] = [
+  ...work.map(({ name, slug, category, role, summary, img, year }) => ({
+    name, slug, category, role, summary, img, year, status: "completed" as const,
+  })),
+  { ...inProgress, status: "building" },
+];
 
 export default function WorkPage() {
   return (
@@ -16,8 +24,7 @@ export default function WorkPage() {
         Websites, online stores and apps I’ve worked on, from my first
         freelance site in Jakarta to a travel planner built in a 48-hour sprint.
       </p>
-      <WorkIndex items={work.map(({ name, slug, category, role, summary, img, year }) =>
-        ({ name, slug, category, role, summary, img, year }))} />
+      <WorkIndex items={items} />
     </main>
   );
 }

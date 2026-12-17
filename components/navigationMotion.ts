@@ -1,3 +1,5 @@
+import type { PageTransition } from "./usePageTransition";
+
 // The same irregular outline closes over the old page, then cuts a hole
 // through the overlay to show the new page from the original click.
 function contour(x: number, y: number, progress: number, reverse: boolean) {
@@ -29,7 +31,7 @@ type Staging = {
   layer: HTMLElement;
 };
 
-export function inkTransition({path, title, layer}: Staging, point: Point, label: string) {
+function inkTransition({ path, title, layer }: Staging, point: Point, label: string): PageTransition {
   let frame = 0;
   const paint = (reverse: boolean, duration: number, done?: () => void) => {
     const start = performance.now();
@@ -68,7 +70,7 @@ export function inkTransition({path, title, layer}: Staging, point: Point, label
   };
 }
 
-export function projectTransition(link: HTMLAnchorElement) {
+function projectTransition(link: HTMLAnchorElement): PageTransition | undefined {
   const preview = link.querySelector<HTMLElement>("[data-project-preview]");
   const image = preview?.querySelector("img");
   if (!preview || !image?.naturalWidth || !preview.offsetWidth ||
@@ -109,4 +111,19 @@ export function projectTransition(link: HTMLAnchorElement) {
       delete root.dataset.flight;
     }
   };
+}
+
+export function startTransition(link: HTMLAnchorElement, event: MouseEvent, stage: Staging): PageTransition {
+  if (link.pathname.startsWith("/work/")) {
+    const preview = projectTransition(link);
+    if (preview) return preview;
+  }
+
+  // A keyboard click has no pointer position. Start at the center of the link.
+  const rect = link.getBoundingClientRect();
+  const point = event.detail
+    ? { x: event.clientX, y: event.clientY }
+    : { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  const label = link.dataset.title || link.pathname.split("/").pop()?.replaceAll("-", " ") || "Index";
+  return inkTransition(stage, point, label);
 }

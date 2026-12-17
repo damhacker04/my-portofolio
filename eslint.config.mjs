@@ -5,9 +5,10 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
+    // Local tooling bundles include their own scripts and lint settings.
+    ".claude/**",
+    ".impeccable/**",
     ".next/**",
     "out/**",
     "build/**",

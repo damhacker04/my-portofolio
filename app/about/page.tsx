@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowDown, FiArrowUpRight, FiDownload } from "react-icons/fi";
-import { workExperience } from "@/data";
+import { workExperience } from "@/data/experience";
 import { email, github, linkedin, resume } from "@/data/profile";
 import { work } from "@/data/work";
 import styles from "./about.module.css";
@@ -10,14 +10,6 @@ import styles from "./about.module.css";
 export const metadata: Metadata = {
   title: "About",
   description: "Kaesar Adam Rafano, a Jakarta-based web developer studying Informatics Engineering at Brawijaya University. Experience, projects and CV.",
-};
-
-const highlights: Record<number, string> = {
-  1: "I built Tripaw on my own in a 48-hour sprint. In another sprint, I worked as the system analyst on TDR, an online store with affiliate commissions.",
-  2: "I lead a team of three building a platform for more than 100 members. I designed the database in Supabase and set up the server with Nginx.",
-  3: "I built and launched the company’s first website in under four weeks, with a gallery of past jobs and a way to reach the team directly on WhatsApp.",
-  4: "For Trajectoria, I mapped how students and reviewers use the app, then drew up the data model and API contracts for the development team.",
-  5: "I wrote a product requirements document for my capstone, tracing each step of a user’s journey to a feature and its acceptance criteria.",
 };
 
 const outcomes = [
@@ -116,20 +108,16 @@ export default function AboutPage() {
       <section id="experience" className={styles.section}>
         <h2>Experience</h2>
         <ol className={styles.experience}>
-          {workExperience.map((item) => {
-            const [role, organization] = item.title.split(" · ");
-            const end = [item.endMonth, item.endYear].filter(Boolean).join(" ");
-            return (
-              <li key={item.id} id={item.id === 2 ? "seni-religi" : undefined}>
-                <span className={styles.label}>{item.startMonth} {item.startYear} – {end}</span>
-                <div>
-                  <h3>{role}</h3>
-                  <p>{organization}</p>
-                </div>
-                <p>{highlights[item.id]}</p>
-              </li>
-            );
-          })}
+          {workExperience.map((item) => (
+            <li key={item.organization} id={item.anchor}>
+              <span className={styles.label}>{item.start} – {item.end}</span>
+              <div>
+                <h3>{item.role}</h3>
+                <p>{item.organization}</p>
+              </div>
+              <p>{item.highlight}</p>
+            </li>
+          ))}
         </ol>
       </section>
 

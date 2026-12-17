@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useProjectFilter } from "@/components/ProjectFilters";
-import type { Article } from "./articles";
+import type { Article } from "@/data/notes";
 import styles from "./notes.module.css";
 
 export default function NoteList({ articles }: { articles: Article[] }) {

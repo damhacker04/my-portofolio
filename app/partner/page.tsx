@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 import { work } from "@/data/work";
-import { PartnerForm } from "./client";
+import { PartnerForm } from "./PartnerForm";
 import styles from "./partner.module.css";
 
 export const metadata: Metadata = {
