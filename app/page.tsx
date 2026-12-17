@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { googleSiteVerification } from "@/data/profile";
 import { featured } from "@/data/work";
 import { canonicalUrl, googleVerificationToken } from "@/lib/seo";
 import PersonJsonLd from "@/components/PersonJsonLd";
@@ -8,7 +9,9 @@ import styles from "@/components/Home.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: canonicalUrl("/") },
-  verification: { google: googleVerificationToken(process.env.GOOGLE_SITE_VERIFICATION) },
+  verification: {
+    google: googleVerificationToken(process.env.GOOGLE_SITE_VERIFICATION ?? googleSiteVerification),
+  },
 };
 
 export default function HomePage() {
