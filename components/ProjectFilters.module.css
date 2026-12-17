@@ -1,0 +1,29 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(15px, 1.8vw, 36px);
+  margin-top: clamp(24px, 3.3vw, 62px);
+}
+.filters button {
+  position: relative;
+  padding: 12px 0;
+  font-weight: 500;
+  font-size: clamp(11px,.94vw,14px);
+  letter-spacing: .07em;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: color .25s;
+}
+.filters button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 8px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .35s var(--ease);
+}
+.filters button:is([aria-pressed=true],:hover) { color: var(--ink); }
+.filters button:is([aria-pressed=true],:hover)::after { transform: scaleX(1); }
+.filters sup { margin-left: 4px; color: var(--muted); letter-spacing: 0; font-weight: 400; }

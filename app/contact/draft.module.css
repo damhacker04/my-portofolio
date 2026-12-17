@@ -1,0 +1,48 @@
+.draft {
+  min-width: 0;
+  grid-column: 1 / -1;
+  padding-bottom: 28px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.draft a {
+  text-decoration: underline;
+}
+
+.draft textarea {
+  margin-block: 8px;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.copy button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-height: 36px;
+  min-width: 36px;
+  font-size: 14px;
+  text-underline-offset: .2em;
+}
+
+.copy button:hover {
+  text-decoration: underline;
+}
+
+.copy span {
+  font-size: 12px;
+}
+
+@media (pointer: coarse) {
+  .copy button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

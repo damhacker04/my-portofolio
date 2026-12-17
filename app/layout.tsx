@@ -1,60 +1,40 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
-
-import "./globals.css";
+import { GeistSans } from "geist/font/sans";
+import { Header, Footer } from "@/components/Frame";
+import Motion from "@/components/Motion";
 import { ThemeProvider } from "./provider";
+import "./globals.css";
+import "./motion.css";
 
-const hanken = Hanken_Grotesk({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const title = "Kaesar Adam Rafano — Web Developer";
+const description = "Web developer based in Jakarta, Indonesia. Selected projects in travel, healthcare and education, with notes on the code behind them.";
 
 export const metadata: Metadata = {
-  title: "Kaesar Adam Rafano — Web Developer",
-  description:
-    "Web Developer based in Jakarta. I ship real, deployed products — web, mobile, and AI-integrated — as a student, and I'm going deep on front-end. Open to remote and international roles.",
-  openGraph: {
-    title: "Kaesar Adam Rafano — Web Developer",
-    description:
-      "Web Developer shipping real, deployed products as a student. Open to remote and international roles.",
-    url: "https://adamrafano.vercel.app",
-    siteName: "Kaesar Adam Rafano Portfolio",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Kaesar Adam Rafano — Web Developer",
-    description:
-      "Web Developer shipping real, deployed products as a student. Open to remote and international roles.",
-  },
+  metadataBase: new URL("https://adamrafano.vercel.app"),
+  title: { default: title, template: "%s — Kaesar Adam Rafano" },
+  description,
+  openGraph: { title, description, siteName: "Kaesar Adam Rafano", type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${hanken.variable} ${jetbrains.variable} antialiased`}
-        suppressHydrationWarning
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >
+    <html lang="en" suppressHydrationWarning className={GeistSans.variable}>
+      <body>
+        {/* Run before first paint. The page stays readable without JavaScript or storage. */}
+        <script dangerouslySetInnerHTML={{ __html: `try {
+          if (!sessionStorage.getItem("kar.intro") && !location.hash &&
+              !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            sessionStorage.setItem("kar.intro", "seen");
+            document.documentElement.dataset.intro = "";
+          }
+        } catch {}` }} />
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}
+          disableTransitionOnChange>
+          <Motion />
+          <Header />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

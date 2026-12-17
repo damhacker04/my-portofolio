@@ -1,3 +1,6 @@
+import aiCircleCover from "@/public/ai-ceo-circle.png";
+import saritamaCover from "@/public/saritama_web.png";
+
 export const navItems = [
   { name: "About", link: "#about" },
   { name: "Projects", link: "#projects" },
@@ -82,7 +85,7 @@ export const projects = [
     id: 2,
     title: "AI CEO Circle",
     des: "Architected and developed a full-stack bilingual landing page (EN/ID) for an exclusive executive AI mentoring program targeting C-suite leaders across Indonesia and Singapore, achieving a complete end-to-end product from concept to deployment. Engineered a Next.js front-end with a dark editorial design system (magma/navy palette, custom typography via Google Fonts), resulting in a premium brand experience aligned with WCAG AA accessibility standards",
-    img: "/ai-ceo-circle.png",
+    img: aiCircleCover.src,
     iconLists: ["/next.svg", "/javascript.svg", "/ts.svg"],
     githubLink: "https://github.com/damhacker04/landing-page-ai-ceo-circle",
     liveUrl: "https://www.aiceocircle.com/",
@@ -109,7 +112,7 @@ export const projects = [
     id: 5,
     title: "Company Profile Web PT. Saritama Dharma Buana",
     des: "Next.js 15 App Router marketing site for a Jakarta pest control company. 8 fully responsive pages, 3 service verticals, 52 shadcn/ui components, 6 documented portfolio projects, service coverage across 8 cities. Contact form with file upload, 5-year warranty terms, and WhatsApp deep-link CTA.",
-    img: "/saritama_web.png",
+    img: saritamaCover.src,
     iconLists: ["/next.svg", "/javascript.svg"],
     githubLink: "https://github.com/damhacker04/saritama",
     liveUrl: "https://saritama.vercel.app/",
@@ -118,7 +121,7 @@ export const projects = [
     id: 6,
     title: "Klinik Sehat Selalu",
     des: "Next.js 16 + Supabase clinic management system. 6 role dashboards (patient, doctor, pharmacist, nurse, cashier, admin), 42 pages, 38 API routes, 21-table PostgreSQL schema, real-time queue with 30s polling, pharmacy inventory management, and printable billing receipts.",
-    img: "/klinik_web.png",
+    img: "/screens/klinik-home.jpg",
     iconLists: ["/next.svg", "/javascript.svg", "/ts.svg"],
     githubLink: "https://github.com/damhacker04/klinik-sehat-selalu",
     liveUrl: "https://klinik-sehat-selalu.vercel.app",

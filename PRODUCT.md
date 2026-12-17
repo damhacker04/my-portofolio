@@ -20,7 +20,7 @@ clients who may find him through the same site.
 
 ## Product Purpose
 
-A single-page personal portfolio for Kaesar Adam Rafano. It exists to convert a recruiter's
+A personal portfolio for Kaesar Adam Rafano. It exists to convert a recruiter's
 short scan into a reply — an interview request or a message — by proving he already ships
 real software. Success is a recruiter taking him seriously and reaching out, despite him
 still being a student.
@@ -39,20 +39,20 @@ including AI-integrated systems — evidence of shipping, not just learning.
 
 ## Operating Context
 
-- The recruiter opens one URL and scans top-to-bottom: hero → proof/projects → experience →
-  contact, usually inside 60–120 seconds before deciding.
-- Single-page site, English only. Read on both desktop and mobile; light and dark mode.
+- The recruiter sees a short introduction and four selected projects, then can inspect a
+  case, read a technical note, check experience or contact Kaesar.
+- English only. Desktop and mobile, with light and dark themes.
 - The decision is comparative — this portfolio sits in a stack of many candidates, so the
   first viewport and the project evidence carry most of the weight.
 
 ## Capabilities and Constraints
 
 - **Stack:** Next.js 16 App Router, TypeScript, Tailwind CSS, `next-themes` (light/dark).
-- Single-page portfolio with sections: hero/intro, background, experience, projects,
-  toolkit, contact.
+- Home, Work, Notes, About, Partner and Contact. About includes experience and toolkit.
 - Contact is a `mailto:`-based form (no backend); channels are GitHub, LinkedIn, Instagram,
   email.
-- Content is real: 7 projects and 5 work experiences live in `data/index.ts`.
+- Content includes 9 projects and 5 work experiences in `data/index.ts`, with case notes
+  and project ordering in `data/work.ts`.
 - **Person facts:** based in Jakarta, Indonesia; student of Informatics Engineering at
   Brawijaya University; open to remote / international roles.
 - **Honesty constraint:** do not inflate backend or system-analyst experience beyond
@@ -66,10 +66,8 @@ including AI-integrated systems — evidence of shipping, not just learning.
   learning". His junior/early-career level is conveyed by his student status and the projects
   themselves, not by the title. Front-end direction shows through content emphasis and copy,
   not the label.
-- **Binding visual reference (user-volunteered):** https://www.magma.build/ — the user wants
-  a **total redesign** of the current look (which was inspired by breedlove.xyz) into a new
-  visual world inspired by magma.build. Recorded here as a constraint; the actual visual
-  world is decided in the design step, not in this product record.
+- **Selected visual reference** [Serhii Rohachov](https://serhiirohachov.com/).
+  Follow the layout, typography and interaction patterns with Kaesar's own work and identity.
 - **Voice:** honest and grounded, confident without hype; never overclaim depth. Copy must
   not read as AI-generated — avoid the em-dash / colon / arrow / plus-sign "tics" the user
   has repeatedly asked to remove from body copy.
@@ -79,14 +77,15 @@ including AI-integrated systems — evidence of shipping, not just learning.
 
 ## Evidence on Hand
 
-- **Projects** (in `data/index.ts`, several with live URLs and public repos): Tripaw (Laravel
+- **Projects** (in `data/index.ts`, several with live URLs and public repos): MAXY Performance
+  Management (Laravel), AI CEO Circle (Next.js), Tripaw (Laravel
   + AI cascade), TDR Seamless Transaction (Laravel e-commerce), PT. Saritama Dharma Buana
   company profile (Next.js), Klinik Sehat Selalu (Next.js + Supabase), RumahAman (Kotlin),
   Trajectoria (Flutter), SolarQuiz (Three.js).
 - **Work experience** (in `data/index.ts`): Maxy Academy (Back-End Engineering Trainee), UKM
   Seni Religi Brawijaya (Head of Website Dev), PT. Saritama (freelance full-stack), SEVENT
   9.0 (System Analyst), GDG on Campus Brawijaya (Product Management member).
-- **Assets:** CV at `/Kaesar_Adam_Rafano_CV_Updated.pdf`; hero photo at
+- **Assets:** CV at `/Kaesar Adam Rafano-resume.pdf` and About portrait at
   `/Foto_Background3.jpeg`; tech/logo SVGs in `/public`.
 - **Absences future work must NOT fabricate:** there are no client testimonials, no
   third-party endorsements, no traffic/revenue/user metrics, and no employment at a named

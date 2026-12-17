@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import { work } from "@/data/work";
+import WorkIndex from "./WorkIndex";
+import styles from "./work.module.css";
+
+export const metadata: Metadata = {
+  title: "Selected Work",
+  description: "Websites, business tools and mobile apps by Kaesar Adam Rafano. Browse the projects, visit the live sites or read the source code.",
+};
+
+export default function WorkPage() {
+  return (
+    <main className={`wrap ${styles.page}`}>
+      <h1>Selected Work</h1>
+      <p className={styles.lede}>
+        Websites, online stores and apps I’ve worked on, from my first
+        freelance site in Jakarta to a travel planner built in a 48-hour sprint.
+      </p>
+      <WorkIndex items={work.map(({ name, slug, category, role, summary, img, year }) =>
+        ({ name, slug, category, role, summary, img, year }))} />
+    </main>
+  );
+}

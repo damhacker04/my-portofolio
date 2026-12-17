@@ -1,0 +1,37 @@
+.game {
+  display: grid;
+  gap: 1.2em;
+  width: min(22vw, 540px);
+  padding: 0;
+  border: none;
+  background: none;
+  color: #aaa;
+  font: 500 clamp(9px, .69vw, 16px)/1.25 ui-monospace, Consolas, monospace;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: .04em;
+  user-select: none;
+  cursor: pointer;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: normal;
+}
+
+.board {
+  width: 100%;
+  border: 1px solid #383838;
+  background: #191919;
+}
+
+.game:hover,
+.game:focus-visible {
+  color: #f2f2f0;
+}
+
+.game:focus-visible {
+  outline: 1px solid #aaa;
+  outline-offset: 8px;
+}

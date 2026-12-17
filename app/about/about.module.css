@@ -1,0 +1,275 @@
+.page {
+  padding-top: clamp(96px, 9vw, 164px);
+  padding-bottom: clamp(64px, 8vw, 144px);
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.22;
+}
+
+.page a {
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+.page a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+}
+
+.page a svg {
+  display: inline-block;
+  vertical-align: -.05em;
+  width: .86em;
+  height: .86em;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 24.5%;
+  gap: 10%;
+  padding-right: 1.2vw;
+}
+
+.intro h1 {
+  font-size: clamp(36px, 4.15vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1 / 1.41;
+  background: var(--surface);
+}
+
+.portrait a {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: 54% 50%;
+  filter: grayscale(1);
+  transition: filter .55s var(--ease), transform .65s var(--ease);
+}
+
+.portrait a:is(:hover, :focus-visible) img {
+  filter: grayscale(0);
+  transform: scale(1.035);
+}
+
+.portrait span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--paper);
+  padding: 11px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 18%) minmax(152px, 14.5%);
+  gap: 5.6%;
+  border-top: 1px solid var(--rule);
+  padding-top: 2.5vw;
+}
+
+.bio p + p {
+  margin-top: 1.2em;
+}
+
+.label {
+  color: var(--muted);
+  font-size: clamp(12px, .94vw, 14px);
+  line-height: 1.45;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+.bio .label {
+  margin-bottom: 12px;
+}
+
+.column,
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.column {
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.links a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.outcomes {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(128px, 28%) 1fr;
+  gap: 28px;
+}
+
+.outcomes .links {
+  gap: 4px;
+}
+
+.outcomes h2 {
+  margin-bottom: 8px;
+}
+
+.outcomes svg {
+  opacity: .55;
+}
+
+.section {
+  margin-top: clamp(72px, 9vw, 168px);
+  scroll-margin-top: 12px;
+}
+
+.section h2 {
+  font-size: clamp(36px, 4vw, 72px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  margin-bottom: .7em;
+}
+
+.experience {
+  list-style: none;
+}
+
+.experience li,
+.toolkit dl > div {
+  display: grid;
+  grid-template-columns: 20% 34% 1fr;
+  align-items: baseline;
+  gap: 3vw;
+  padding-block: 2vw;
+  border-top: 1px solid var(--rule);
+  line-height: 1.45;
+}
+
+.experience h3 {
+  font-size: clamp(20px, 1.9vw, 32px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.experience h3 + p {
+  color: var(--muted);
+}
+
+.toolkit {
+  display: grid;
+  grid-template-columns: 1fr 66%;
+  border-top: 1px solid var(--rule);
+  padding-top: 2vw;
+}
+
+.toolkit dl > div {
+  grid-template-columns: 24% 1fr;
+  padding-block: 1em;
+}
+
+.toolkit dl > div:first-child {
+  padding-top: 0;
+  border: none;
+}
+
+@media (max-width: 900px) {
+  .intro {
+    gap: 4%;
+    grid-template-columns: 1fr 32%;
+    padding-right: 0;
+  }
+
+  .bio {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-top: 24px;
+  }
+
+  .bio > :first-child {
+    grid-column: 1 / -1;
+    max-width: 66ch;
+  }
+
+  .experience li {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    padding-block: 24px;
+  }
+
+  .experience span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    line-height: 1.4;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .intro h1 {
+    font-size: clamp(32px, 8vw, 44px);
+    text-wrap: pretty;
+  }
+
+  .portrait {
+    width: min(68%, 276px);
+    justify-self: end;
+  }
+
+  .portrait span {
+    padding: 14px;
+  }
+
+  .bio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .links a {
+    padding-block: 6px;
+  }
+
+  .column {
+    gap: 28px;
+  }
+
+  .outcomes {
+    grid-template-columns: 1fr;
+  }
+
+  .experience li,
+  .toolkit,
+  .toolkit dl > div {
+    grid-template-columns: 1fr;
+  }
+
+  .toolkit {
+    padding-top: 24px;
+  }
+
+  .toolkit dl > div {
+    gap: 6px;
+  }
+}

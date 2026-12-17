@@ -1,0 +1,131 @@
+.intro-screen, .ink-screen, .pointer { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-screen, .ink-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    place-items: center;
+    user-select: none;
+    color: #f2f2f0;
+    cursor: none;
+  }
+  html[data-intro] .intro-screen {
+    display: grid;
+    animation: dismiss 3.05s both;
+  }
+  .intro-screen::before, .intro-screen::after {
+    position: absolute;
+    content: "";
+    inset: 0 calc(50% - 1px) 0 0;
+    background: #000;
+    animation: curtain .75s 2.3s cubic-bezier(.76,0,.24,1) both;
+    transform-origin: left;
+  }
+  .intro-screen::after { inset: 0 0 0 calc(50% - 1px); transform-origin: right; }
+  .intro-screen > div {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(13px, 1vw, 18px);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+    animation: sign 2.2s both;
+  }
+  .intro-screen span { overflow: hidden; animation: expand-name .56s .88s var(--ease) both; }
+  @keyframes expand-name { from { max-width: 0; } to { max-width: 3em; } }
+  @keyframes sign {
+    0%, 100% { opacity: 0; }
+    10%, 86% { opacity: 1; transform: none; }
+    100% { transform: translateY(-6px); }
+  }
+  @keyframes curtain { to { transform: scaleX(0); } }
+  @keyframes dismiss { 100% { visibility: hidden; } }
+  .ink-screen:not([hidden]) { display: grid; }
+  .ink-screen svg { position: absolute; inset: 0; fill: #171717; }
+  .ink-screen span {
+    position: relative;
+    font-size: clamp(42px,6.55vw,140px);
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: .99;
+    letter-spacing: -.04em;
+    max-width: 90%;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .ink-screen span[data-long=true] { font-size: clamp(27px,4.8vw,96px); max-width: min(100%,18em); padding: 0 5vw; }
+  .ink-screen span.leaving { opacity: 0; transition: opacity .23s; }
+  html[data-changing] { overscroll-behavior: none; }
+  html[data-changing] body { pointer-events: none; cursor: none; }
+  .moving-preview {
+    position: fixed;
+    pointer-events: none;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 16;
+    border-radius: 4px;
+    transform-origin: top left;
+  }
+  html[data-flight=out] main { opacity: 0; transition: opacity .16s; }
+  html[data-flight=in] main { animation: none; }
+  html[data-flight=in] [data-project-hero] { visibility: hidden; }
+  html[data-flight=in] [data-case-copy] > *,
+  html[data-flight=in] [data-case-gallery] > :not(:first-child) {
+    animation: case-enter .44s .19s var(--ease) backwards;
+  }
+  html[data-flight=in] [data-case-copy] > :nth-child(2) { animation-delay: .25s; }
+  html[data-flight=in] [data-case-copy] > :nth-child(3) { animation-delay: .31s; }
+  html[data-flight=in] [data-case-copy] > :nth-child(4),
+  html[data-flight=in] [data-case-gallery] > :not(:first-child) { animation-delay: .37s; }
+  @keyframes case-enter {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference) {
+  html.custom-pointer:not(:has(dialog[open])) body,
+  html.custom-pointer:not(:has(dialog[open])) body * { cursor: none; }
+  .custom-pointer:where(:not([data-intro],[data-changing],:has(dialog[open]))) .pointer {
+    display: block;
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 80;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    color: white;
+  }
+  .pointer::before, .pointer-view {
+    position: absolute;
+    inset: -50px auto auto -50px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    transition: transform .28s var(--ease), opacity .2s;
+  }
+  .pointer::before {
+    content: "";
+    background: white;
+    transform: scale(.1);
+  }
+  .pointer[data-mode=link]::before { transform: scale(.44); opacity: .22; }
+  .pointer-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transform: scale(.4);
+    color: #151515;
+    background: rgb(242 242 240 / 80%);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .custom-pointer .pointer:is([data-mode=view],[data-mode=project]) { mix-blend-mode: normal; }
+  .pointer:is([data-mode=view],[data-mode=project])::before { transform: scale(0); }
+  .pointer:is([data-mode=view],[data-mode=project]) .pointer-view { opacity: 1; transform: none; }
+  .pointer[data-mode=project] .pointer-view span::after { content: " project"; }
+}
