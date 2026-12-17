@@ -191,4 +191,6 @@ const projects = [
 export type ProjectSlug = (typeof projects)[number]["slug"];
 export type WorkItem = ProjectDetails & { slug: ProjectSlug };
 export const work: readonly WorkItem[] = projects;
-export const featured = work.slice(0, 4);
+
+const featuredSlugs: readonly ProjectSlug[] = ["seni-religi", "ai-ceo-circle", "maxy", "tripaw"];
+export const featured = featuredSlugs.map((slug) => work.find((project) => project.slug === slug)!);
