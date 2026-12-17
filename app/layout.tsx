@@ -4,17 +4,19 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Motion from "@/components/Motion";
 import { ThemeProvider } from "next-themes";
+import { fullName } from "@/data/profile";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 import "./motion.css";
 
-const title = "Kaesar Adam Rafano — Web Developer";
+const title = `${fullName} — Web Developer`;
 const description = "Web developer based in Jakarta, Indonesia. Selected projects in travel, healthcare and education, with notes on the code behind them.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://adamrafano.vercel.app"),
-  title: { default: title, template: "%s — Kaesar Adam Rafano" },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: `%s — ${fullName}` },
   description,
-  openGraph: { title, description, siteName: "Kaesar Adam Rafano", type: "website" },
+  openGraph: { title, description, siteName: fullName, type: "website" },
   twitter: { card: "summary", title, description },
 };
 

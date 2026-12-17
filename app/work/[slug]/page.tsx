@@ -8,6 +8,7 @@ import { cases } from "@/data/cases";
 import { galleries } from "@/data/galleries";
 import { notes } from "@/data/notes";
 import { findWithNext } from "@/lib/collection";
+import { canonicalUrl } from "@/lib/seo";
 import Preview from "./Preview";
 import styles from "./case.module.css";
 
@@ -24,7 +25,11 @@ function getProject(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = slug === inProgress.slug ? inProgress : getProject(slug).current;
-  return { title: project.name, description: project.summary };
+  return {
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical: canonicalUrl(`/work/${project.slug}`) },
+  };
 }
 
 function InDevelopment() {

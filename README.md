@@ -28,6 +28,12 @@ The filters on both indexes use `data/categories.ts`. Contact links and the CV p
 - `components/` contains shared UI. The navigation hook manages routing and cancellation. The animation functions control timing and rendering.
 - `lib/` contains framework-independent logic for email drafts, circular navigation and the Trail game. The React components handle input, timers, storage and browser APIs.
 
+## Search and indexing
+
+The production origin in `lib/seo.ts` drives canonical URLs, the sitemap and the profile’s structured data. The sitemap includes the navigation pages, all work entries and all published notes. The home and About pages describe the same person using a shared identifier.
+
+For Google Search Console, use the URL-prefix property matching the public origin. To enable HTML tag verification, set `GOOGLE_SITE_VERIFICATION` in the production build environment to the tag’s `content` value and redeploy. The home page omits the tag when this value is absent. Keep the value configured after verifying ownership. Submit `sitemap.xml` in the property’s Sitemaps report.
+
 ## Verification
 
 ```sh

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -7,6 +8,7 @@ import { PartnerForm } from "./PartnerForm";
 import styles from "./partner.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/partner") },
   title: "Become a partner",
   description: "Work with Kaesar Adam Rafano on a freelance website or the front end of a React or Next.js project.",
 };

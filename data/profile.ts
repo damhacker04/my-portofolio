@@ -1,3 +1,5 @@
+export const fullName = "Kaesar Adam Rafano";
+export const portrait = "/Foto_Background3.jpeg";
 export const email = "adamemier16@gmail.com";
 export const github = "https://github.com/damhacker04";
 export const instagram = "https://instagram.com/damdam_rafano";

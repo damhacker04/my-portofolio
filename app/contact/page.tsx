@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
@@ -8,6 +9,7 @@ import { CopyEmail } from "@/components/email/EmailDraft";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/contact") },
   title: "Contact",
   description: "Contact Kaesar Adam Rafano in Jakarta about a web development role, freelance project or collaboration.",
 };

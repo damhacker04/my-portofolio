@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { galleries } from "@/data/galleries";
 import { findWithNext } from "@/lib/collection";
+import { canonicalUrl } from "@/lib/seo";
 import { articles, notes, type Article } from "@/data/notes";
 import styles from "../notes.module.css";
 import layout from "./article.module.css";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: { canonical: canonicalUrl(`/notes/${article.slug}`) },
     openGraph: {
       type: "article", title: article.title, description: article.excerpt,
       images: [article.img], tags: article.topics,

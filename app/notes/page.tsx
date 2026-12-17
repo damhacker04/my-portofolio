@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import { articles } from "@/data/notes";
 import NoteList from "./NoteList";
 import styles from "./notes.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/notes") },
   title: "Field notes",
   description: "Short notes from Kaesar Adam Rafano on building web and mobile apps, from planning API requests to picking a moving planet in Three.js.",
 };

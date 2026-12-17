@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { pages } from "@/data/navigation";
 import { email, linkedin } from "@/data/profile";
 import Wordmark from "./Wordmark";
-
-const pages = [
-  ["/", "Index"], ["/work", "Work"], ["/notes", "Notes"],
-  ["/about", "About"], ["/partner", "Partner"], ["/contact", "Contact"],
-] as const;
 
 const jakarta = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit",

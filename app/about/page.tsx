@@ -3,11 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowDown, FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { workExperience } from "@/data/experience";
-import { email, github, linkedin, resume } from "@/data/profile";
+import { email, github, linkedin, portrait, resume } from "@/data/profile";
+import { canonicalUrl } from "@/lib/seo";
+import PersonJsonLd from "@/components/PersonJsonLd";
 import { work } from "@/data/work";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/about") },
   title: "About",
   description: "Kaesar Adam Rafano, a Jakarta-based web developer studying Informatics Engineering at Brawijaya University. Experience, projects and CV.",
 };
@@ -36,7 +39,7 @@ export default function AboutPage() {
         <div className={styles.portrait}>
           <Link href="/work" aria-label="View Kaesar Adam Rafano’s work">
             <Image
-              src="/Foto_Background3.jpeg"
+              src={portrait}
               alt="Kaesar Adam Rafano"
               fill
               priority
@@ -132,6 +135,7 @@ export default function AboutPage() {
           ))}
         </dl>
       </section>
+      <PersonJsonLd />
     </main>
   );
 }

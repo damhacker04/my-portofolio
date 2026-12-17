@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import { inProgress, work } from "@/data/work";
 import WorkIndex, { type WorkRow } from "./WorkIndex";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/work") },
   title: "Selected Work",
   description: "Websites, business tools and mobile apps by Kaesar Adam Rafano. Browse the projects, visit the live sites or read the source code.",
 };
