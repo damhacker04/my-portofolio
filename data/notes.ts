@@ -34,6 +34,7 @@ export const notes: Record<ProjectSlug, Note> = {
     ],
     steps: ["Claude Sonnet", "Gemini Flash", "Groq"],
     caption: "The first successful response ends the search. A failed call passes only the remaining time to the next provider.",
+    mobileCaption: "From the first choice of mood to a three-day sample itinerary in Bali.",
   },
   "ai-ceo-circle": {
     title: "How much room does a translation need?",
@@ -54,6 +55,44 @@ export const notes: Record<ProjectSlug, Note> = {
     caption: "The English navigation gives applicants a short path from the program description to the entry requirements and application.",
     mobileCaption: "The introduction, program and qualification pages use the same italic accent to emphasize a few words on each phone screen.",
   },
+  "seni-religi": {
+    title: "A group photo in two sizes",
+    excerpt: "A small photo gives you a sense of the performance. Open it on a large screen and you might want to pick out a friend in the back row.",
+    topics: ["Photography", "Responsive images", "Sanity"],
+    opening: "On the UKM Seni Religi site, each arts group has a gallery. A visitor might scroll past a dozen photos and open just one. I wanted to save the largest files for that one tap.",
+    sections: [
+      {
+        title: "Letting the browser choose",
+        body: "I gave the browser six thumbnail widths, from 240 to 960 pixels. It picks a size based on the space the photo takes up and the screen’s pixel density. Sanity serves that version directly.",
+      },
+      {
+        title: "Opening the full frame",
+        body: "When someone taps a photo, the viewer requests a larger version of the same image. I kept the original proportions so everyone at the edges stays in the frame. Closing the viewer returns keyboard focus to the thumbnail.",
+      },
+    ],
+    steps: ["Group profile", "Gallery thumbnail", "Enlarged photo"],
+    caption: "Each group’s gallery uses the same source photo for the preview and the enlarged view.",
+    mobileCaption: "The committee can update the text and photographs on these pages from Sanity.",
+  },
+  estara: {
+    title: "Getting an album ready four photos at a time",
+    excerpt: "In Estara, every picture in an album moves into place when it opens. What happens if one of the pictures is still loading?",
+    topics: ["Photography", "Image loading", "GSAP"],
+    opening: "A cover photo can look ready long before the rest of the album is. The moment someone selects that cover, I need all the pictures in the opening animation to be ready to draw.",
+    sections: [
+      {
+        title: "Starting during the intro",
+        body: "While the introduction plays, I start loading album photos in batches of four. I give those requests low priority so the browser can focus on the images already in view. The background work pauses between albums when the tab is hidden.",
+      },
+      {
+        title: "Waiting for the right image",
+        body: "A phone can pick a different image size from a laptop. I use the same size options for preloading and for the album, then wait for the browser to decode the images on the page. That last check tells me when the stack can start moving.",
+      },
+    ],
+    steps: ["Select a cover", "Decode the photos", "Open the album"],
+    caption: "The selected cover gives the opening animation its starting position.",
+    mobileCaption: "On a phone, visitors can swipe through the covers and tap a photograph to look closer.",
+  },
   maxy: {
     title: "Three views of the same review",
     excerpt: "An employee wants to check a score. A team lead needs to see whose review is still open. How should the same evaluation look to each of them?",
@@ -71,6 +110,7 @@ export const notes: Record<ProjectSlug, Note> = {
     ],
     steps: ["Individual goal", "Weighted score", "Review report"],
     caption: "Each goal contributes to the final review according to its assigned weight. A simple average would give every goal the same influence.",
+    mobileCaption: "Sign-in, department progress and an individual report on mobile. The names and figures in this demo are fictional.",
   },
   saritama: {
     title: "When a WhatsApp link is enough",

@@ -51,7 +51,7 @@ including AI-integrated systems — evidence of shipping, not just learning.
 - Home, Work, Notes, About, Partner and Contact. About includes experience and toolkit.
 - Contact is a `mailto:`-based form (no backend); channels are GitHub, LinkedIn, Instagram,
   email.
-- The site lists nine completed projects and one in development in `data/work.ts`.
+- The site lists ten completed projects and one staging preview in `data/work.ts`.
   Articles live in `data/notes.ts` and five experience entries in `data/experience.ts`.
 - **Person facts:** based in Jakarta, Indonesia; student of Informatics Engineering at
   Brawijaya University; open to remote / international roles.
@@ -81,7 +81,7 @@ including AI-integrated systems — evidence of shipping, not just learning.
   Management (Laravel), AI CEO Circle (Next.js), Tripaw (Laravel
   + AI cascade), TDR Seamless Transaction (Laravel e-commerce), PT. Saritama Dharma Buana
   company profile (Next.js), Klinik Sehat Selalu (Next.js + Supabase), RumahAman (Kotlin),
-  Trajectoria (Flutter), SolarQuiz (Three.js).
+  Trajectoria (Flutter), SolarQuiz (Three.js), UKM Seni Religi and Estara (Next.js).
 - **Work experience** in `data/experience.ts` includes Maxy Academy (Back-End Engineering Trainee), UKM
   Seni Religi Brawijaya (Head of Website Dev), PT. Saritama (freelance full-stack), SEVENT
   9.0 (System Analyst), GDG on Campus Brawijaya (Product Management member).

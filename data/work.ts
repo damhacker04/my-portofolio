@@ -17,18 +17,11 @@ type ProjectDetails = ProjectSummary & {
   intro: string;
   img: string;
   liveUrl?: string;
+  staging?: boolean;
   githubLink?: string;
+  githubPrivate?: boolean;
   tint: `#${string}`;
 };
-
-export const inProgress = {
-  name: "UKM Seni Religi",
-  slug: "seni-religi",
-  category: "Platforms",
-  year: 2026,
-  role: "Development lead",
-  summary: "A platform for more than 100 members of a student organization at Brawijaya University.",
-} as const satisfies ProjectSummary;
 
 const projects = [
   {
@@ -91,6 +84,21 @@ const projects = [
     tint: "#e4efef",
   },
   {
+    slug: "seni-religi",
+    year: 2026,
+    name: "UKM Seni Religi",
+    kind: "Student organization website",
+    category: "Websites",
+    role: "Development lead",
+    stack: ["Next.js", "TypeScript", "Sanity", "GSAP", "Tailwind CSS"],
+    summary: "The official website of Brawijaya University’s religious arts student organization.",
+    intro: "I led a team of three to launch the site. Students can explore the arts groups and see their work, while the committee can publish news, events and competition results through Sanity.",
+    img: "/screens/senireligi-home.jpg",
+    githubLink: "https://github.com/medkomsr/website-ukm-sr",
+    liveUrl: "https://senireligi.ub.ac.id/",
+    tint: "#e5ece1",
+  },
+  {
     slug: "maxy",
     year: 2026,
     name: "MAXY Performance",
@@ -101,6 +109,8 @@ const projects = [
     summary: "A performance review tool for more than 40 employees across six departments.",
     intro: "I built a Laravel application for MAXY to run employee reviews. The same evaluation needs to make sense to the person being reviewed, their team lead and an executive looking across departments.",
     img: "/performance-management-maxy.png",
+    githubLink: "https://github.com/damhacker04/performance-management-maxy",
+    githubPrivate: true,
     tint: "#e7e9f1",
   },
   {
@@ -159,6 +169,22 @@ const projects = [
     githubLink: "https://github.com/damhacker04/project-akhir-komputer-grafis",
     liveUrl: "https://project-akhir-komputer-grafis.vercel.app/",
     tint: "#e9e8f2",
+  },
+  {
+    slug: "estara",
+    year: 2026,
+    name: "Estara",
+    kind: "Photography portfolio",
+    category: "Websites",
+    role: "Front-end development",
+    stack: ["Next.js", "TypeScript", "GSAP", "WebGL", "Sanity"],
+    summary: "A graduation photography portfolio where each portrait opens a full album.",
+    intro: "I built an interactive gallery for Estara. Visitors can swipe through the covers, open a session and switch between a grid and a magazine layout. The staging site uses sample photographs.",
+    img: "/screens/estara-home.jpg",
+    githubLink: "https://github.com/damhacker04/estara",
+    liveUrl: "https://estara-staging.vercel.app/",
+    staging: true,
+    tint: "#f0eae2",
   },
 ] as const satisfies readonly ProjectDetails[];
 

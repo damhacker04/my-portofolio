@@ -20,8 +20,20 @@ export const cases: Record<ProjectSlug, CaseStudy> = {
     approach: "I built a shared layout for both languages in Next.js. I placed the introduction over the darker side of the skyline and used the same orange accent for the headline and application link.",
     result: "Visitors can review the mentoring program, check the entry requirements and find the application in either language.",
   },
+  "seni-religi": {
+    cover: "UKM Seni Religi at Brawijaya University",
+    challenge: "A student looking for a group to join wants to see what its members do. The committee also needs to keep the site current as events pass and new members take over.",
+    approach: "I connected the group profiles, galleries and activity pages to Sanity. Editors can publish a story with photos and give each group its own page to share.",
+    result: "The site is live on the university’s domain. The committee can publish a new event or record a competition result without waiting for a developer to update the site.",
+  },
+  estara: {
+    cover: "Estara’s interactive gallery of graduation album covers",
+    challenge: "A single cover opens into a stack of photographs. If the animation starts while the browser is still loading the pictures, visitors see empty frames move across the screen.",
+    approach: "I prepared the photos in small batches and checked that the browser could display them before starting the transition. GSAP moves each picture into position when the layout changes.",
+    result: "The staging site lets visitors open an album from the gallery, compare photographs in a grid and zoom in on a portrait. Closing the portrait takes them back to its place in the album.",
+  },
   maxy: {
-    cover: "Employee performance management interface",
+    cover: "Sign-in for MAXY Performance",
     challenge: "A team lead needs to check several reviews at once. An employee needs to know how individual goals affect their own score. Both views have to agree.",
     approach: "I mapped the reporting structure in Laravel and gave staff, team leads and executives separate views. Each performance indicator has a weight that determines its share of the final score.",
     result: "As evaluations come in, progress updates and reports draw from the same scores across all six departments.",

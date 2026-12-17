@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
-import { inProgress, work } from "@/data/work";
+import { work } from "@/data/work";
 import { cases } from "@/data/cases";
 import { galleries } from "@/data/galleries";
 import { notes } from "@/data/notes";
@@ -15,7 +15,7 @@ import styles from "./case.module.css";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return [...work, inProgress].map(({ slug }) => ({ slug }));
+  return work.map(({ slug }) => ({ slug }));
 }
 
 function getProject(slug: string) {
@@ -24,7 +24,7 @@ function getProject(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = slug === inProgress.slug ? inProgress : getProject(slug).current;
+  const { current: project } = getProject(slug);
   return {
     title: project.name,
     description: project.summary,
@@ -32,35 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function InDevelopment() {
-  return (
-    <main className={`wrap ${styles.page}`}>
-      <article className={styles.project}>
-        <header className={styles.intro}>
-          <h1>{inProgress.name}</h1>
-          <p className={styles.summary}>{inProgress.summary}</p>
-          <dl className={styles.details}>
-            <div><dt>Status</dt><dd>In development</dd></div>
-            <div><dt>Year</dt><dd>{inProgress.year}</dd></div>
-            <div><dt>Role</dt><dd>{inProgress.role}</dd></div>
-            <div><dt>Stack</dt><dd>Supabase, PostgreSQL, Nginx</dd></div>
-          </dl>
-        </header>
-        <div className={styles.progress}>
-          <h2>Behind the platform</h2>
-          <p>I lead a three-person team building the official website for UKM Seni Religi. I designed the database for member records in PostgreSQL on Supabase and set up the server with Nginx.</p>
-          <p>I work with our designer and front-end developer to turn requirements into screens we can review together on a staging server.</p>
-          <Link href="/about#seni-religi">My role at Brawijaya University <FiArrowUpRight aria-hidden /></Link>
-        </div>
-      </article>
-      <Link href="/work" className={styles.note}><h2>All work <FiArrowUpRight aria-hidden /></h2></Link>
-    </main>
-  );
-}
-
 export default async function CasePage({ params }: Props) {
   const { slug } = await params;
-  if (slug === inProgress.slug) return <InDevelopment />;
   const { current: project, next } = getProject(slug);
   const note = notes[project.slug];
   const story = cases[project.slug];
@@ -86,13 +59,13 @@ export default async function CasePage({ params }: Props) {
               {project.liveUrl && (
                 <div><dt>Website</dt><dd>
                   <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                    Visit live site <FiArrowUpRight aria-hidden />
+                    {project.staging ? "Visit staging site" : "Visit live site"} <FiArrowUpRight aria-hidden />
                   </a>
                 </dd></div>
               )}
               {project.githubLink && <div><dt>Source</dt><dd>
                 <a href={project.githubLink} target="_blank" rel="noreferrer">
-                  GitHub <FiArrowUpRight aria-hidden />
+                  {project.githubPrivate ? "GitHub (private)" : "GitHub"} <FiArrowUpRight aria-hidden />
                 </a>
               </dd></div>}
             </dl>
@@ -124,7 +97,7 @@ export default async function CasePage({ params }: Props) {
         </Link>
         <Link href="/work" className={styles.all}>
           <span>All work <FiArrowUpRight aria-hidden /></span>
-          <small>{work.length + 1} projects</small>
+          <small>{work.length} projects</small>
         </Link>
       </nav>
     </main>

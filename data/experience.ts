@@ -12,7 +12,7 @@ export const workExperience = [
     start: "Jan 2026",
     end: "Present",
     anchor: "seni-religi",
-    highlight: "I lead a team of three building a platform for more than 100 members. I designed the database in Supabase and set up the server with Nginx.",
+    highlight: "I led a team of three to launch the organization’s official website on Brawijaya University’s domain. I set up Sanity so the committee can publish news, events and photo galleries.",
   },
   {
     role: "Full-Stack Developer (Freelance)",

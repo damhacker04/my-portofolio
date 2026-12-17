@@ -1,10 +1,5 @@
 .page a svg { display: inline-block; vertical-align: -.1em; transition: transform .3s var(--ease); }
 .page a:hover svg { transform: translate(2px, -2px); }
-.progress { max-width: 48ch; font-size: clamp(18px,1.65vw,28px); line-height: 1.45; letter-spacing: -.015em; }
-.progress h2 { font-size: 1.4em; font-weight: 500; letter-spacing: -.03em; }
-.progress p { margin-block: 1em; }
-.progress a { font-size: .8em; text-decoration: underline; }
-.page:has(.progress) { padding-bottom: 8vw; }
 
 .project {
   display: grid;

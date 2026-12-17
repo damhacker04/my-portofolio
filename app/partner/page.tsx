@@ -13,14 +13,13 @@ export const metadata: Metadata = {
   description: "Work with Kaesar Adam Rafano on a freelance website or the front end of a React or Next.js project.",
 };
 
-// Keep the quieter app screenshots behind the heading.
+// Fill the two-column, five-row backdrop and keep the app shots behind the heading.
 const screens = work.filter(project => project.category !== "Apps");
 const gallery = [
   ...screens.slice(0, 2),
   ...work.filter(project => project.category === "Apps"),
   ...screens.slice(2),
-  work[0],
-];
+].slice(0, 10);
 
 export default function PartnerPage() {
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { canonicalUrl } from "@/lib/seo";
-import { inProgress, work } from "@/data/work";
+import { work } from "@/data/work";
 import WorkIndex, { type WorkRow } from "./WorkIndex";
 import styles from "./work.module.css";
 
@@ -11,12 +11,9 @@ export const metadata: Metadata = {
 };
 
 // Send only the fields needed by the interactive list to the browser.
-const items: WorkRow[] = [
-  ...work.map(({ name, slug, category, role, summary, img, year }) => ({
-    name, slug, category, role, summary, img, year, status: "completed" as const,
-  })),
-  { ...inProgress, status: "building" },
-];
+const items: WorkRow[] = work.map(({ name, slug, category, role, summary, img, year, staging }) => ({
+  name, slug, category, role, summary, img, year, staging,
+}));
 
 export default function WorkPage() {
   return (
